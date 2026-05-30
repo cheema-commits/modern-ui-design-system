@@ -1,0 +1,6 @@
+{
+  "name": "modern-ui-design-system",
+  "version": "1.0.0",
+  "description": "Multi-agent design knowledge system trained on 55 modern web designs. Includes a /build-site slash command, 7 specialist agents (design-analyzer, synthesizer, site-architect, seo, aieo, motion, type-color), 9 foundation files, 13 playbooks, and 55 design extractions.",
+  "license": "MIT"
+}

@@ -1,0 +1,27 @@
+# macOS / Windows / editor cruft
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/
+
+# Node (if anyone builds the example site in this repo)
+node_modules/
+dist/
+build/
+.next/
+.turbo/
+.vite/
+*.log
+.env
+.env.local
+.env.*.local
+
+# Claude Code session state (don't commit per-session data)
+.claude/state/
+.claude/cache/
+
+# Optional: empty briefs/builds folders for cleaner clones
+# (commented out — by default, briefs are part of the knowledge base)
+# knowledge/briefs/
