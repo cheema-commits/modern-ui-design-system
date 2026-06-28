@@ -1,7 +1,7 @@
 {
   "name": "modern-ui-design-system",
   "version": "1.1.0",
-  "description": "Type-aware /build-site skill + 7 specialist design agents backed by 9 foundation files, 55 design extractions, and 13 cross-design playbooks. Trained on 55 modern websites.",
+  "description": "Build modern websites, trained on real ones. A type-aware /build-site skill + 7 design agents + 13 playbooks distilled from 55 analyzed sites.",
   "author": { "name": "flore" },
   "homepage": "https://github.com/florevapakistan-netizen/modern-ui-design-system",
   "license": "MIT",

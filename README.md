@@ -1,6 +1,8 @@
 # Modern UI Design System — Claude Code Plugin
 
-A multi-agent design knowledge system for [Claude Code](https://code.claude.com). One slash command (`/build-site`) plus 7 specialist agents, backed by 55 analyzed modern web designs and 13 synthesized playbooks.
+![Modern UI — build modern websites, trained on real ones](assets/og-image.png)
+
+**Build modern websites, trained on real ones.** A type-aware `/build-site` slash command + 7 specialist design agents for [Claude Code](https://code.claude.com) — every recommendation distilled from **55 analyzed modern websites** and **13 cross-design playbooks**, not generic taste.
 
 ## What's inside
 

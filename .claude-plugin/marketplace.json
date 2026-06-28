@@ -1,7 +1,7 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "modern-ui",
-  "description": "Modern UI — a design-knowledge marketplace for Claude Code. Ships the /build-site skill, 7 design agents, and 13 playbooks distilled from 55 analyzed modern websites.",
+  "description": "Build modern websites, trained on real ones — the /build-site skill, 7 design agents, and 13 playbooks distilled from 55 analyzed modern websites.",
   "owner": {
     "name": "flore",
     "email": "florevapakistan@gmail.com"
