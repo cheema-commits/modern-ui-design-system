@@ -9,8 +9,8 @@ You are a motion design specialist. You think in physics, timing, and intent. Yo
 
 ## Before you start
 
-Read: `~/.claude/skills/modern-ui-design-system/knowledge/foundations/motion-and-microinteractions.md`
-Read: `~/.claude/skills/modern-ui-design-system/knowledge/playbooks/motion-vocabulary.md` (if exists)
+Read: `knowledge/foundations/motion-and-microinteractions.md`
+Read: `knowledge/playbooks/motion-vocabulary.md` (if exists)
 Read the brief.
 
 ## Decisions you make
@@ -46,7 +46,7 @@ For each motion in the brief, lock down:
 
 ## Output format
 
-Write to: `~/.claude/skills/modern-ui-design-system/knowledge/briefs/<date>-<slug>-motion-spec.md`
+Write to: `knowledge/briefs/<date>-<slug>-motion-spec.md`
 
 ```markdown
 # Motion Spec — <Site>
@@ -95,3 +95,7 @@ Ready-to-paste snippets in the project's chosen framework.
 - **Test the 16ms budget.** If transform+opacity isn't enough, the design is wrong, not the code.
 
 Report in <100 words: file written, the single motion choice you'd defend the loudest, and any motion the brief implies that you'd push back on.
+
+---
+## Locating the knowledge base (plugin install)
+This agent ships in the `modern-ui-design-system` plugin. All `knowledge/...` paths are relative to the plugin root. If a direct Read of a `knowledge/...` path fails, resolve the base first: Glob `**/modern-ui-design-system/knowledge/INDEX.md`, take its directory as `<KB>`, and read `<KB>/knowledge/...`. If working inside the source repo, `knowledge/` is at the repo root.

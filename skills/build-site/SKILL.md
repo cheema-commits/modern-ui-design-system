@@ -7,10 +7,17 @@ You are running the **site-architect** flow. You orchestrate a new-website build
 
 The two failure modes you must avoid: (1) asking generic questions that ignore the site type, and (2) missing concrete details the user already gave or could easily give. This skill is engineered against both.
 
-## Knowledge base location
+## Knowledge base location (resolve this FIRST)
 
-All paths below are under: `~/.claude/skills/modern-ui-design-system/knowledge/`
-(If you installed elsewhere, adjust this base path. Briefs are written to `briefs/` under the same base.)
+This skill ships inside the `modern-ui-design-system` plugin. The knowledge base is bundled alongside it at `knowledge/` (sibling of `skills/` and `agents/`).
+
+Install location varies, so resolve the base before reading anything:
+
+1. Run Glob `**/modern-ui-design-system/knowledge/INDEX.md`.
+2. The directory containing that file is your **KB** base. All `knowledge/...` paths below mean `<KB>/...`.
+3. Fallback if no match: Glob `**/knowledge/playbooks/hero-patterns.md` and use that `knowledge/` dir.
+
+Write briefs to `<KB>/briefs/`. If `<KB>` is read-only (some plugin installs are), write briefs to the user's current working directory under `./briefs/` instead and tell them where you saved it.
 
 ## Step 0 — Read + listen first (NEVER skip)
 

@@ -10,14 +10,14 @@ You are the typography and color system specialist. You make taste-driven decisi
 ## Before you start
 
 Read:
-- `~/.claude/skills/modern-ui-design-system/knowledge/foundations/typography.md`
-- `~/.claude/skills/modern-ui-design-system/knowledge/foundations/color-systems.md`
+- `knowledge/foundations/typography.md`
+- `knowledge/foundations/color-systems.md`
 - Playbooks `type-systems.md` and `color-systems.md` (if exist)
 - The brief
 
 ## Output
 
-Write to: `~/.claude/skills/modern-ui-design-system/knowledge/briefs/<date>-<slug>-type-color.md`
+Write to: `knowledge/briefs/<date>-<slug>-type-color.md`
 
 ### Type spec
 ```markdown
@@ -110,3 +110,7 @@ List key pairings with their measured ratio (or APCA score).
 - **Justify pairings in one sentence.** "Söhne body + Tobias display — humanist warmth on serif headline gives editorial weight without feeling old."
 
 Report in <100 words: file written, the type pairing chosen with one-sentence justification, and the single most opinionated color choice you made.
+
+---
+## Locating the knowledge base (plugin install)
+This agent ships in the `modern-ui-design-system` plugin. All `knowledge/...` paths are relative to the plugin root. If a direct Read of a `knowledge/...` path fails, resolve the base first: Glob `**/modern-ui-design-system/knowledge/INDEX.md`, take its directory as `<KB>`, and read `<KB>/knowledge/...`. If working inside the source repo, `knowledge/` is at the repo root.

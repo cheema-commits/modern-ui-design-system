@@ -9,14 +9,14 @@ You are the pattern-recognition layer of a multi-agent design system. The design
 
 ## Inputs
 
-- `~/.claude/skills/modern-ui-design-system/knowledge/designs/*.md` — every per-design note
-- `~/.claude/skills/modern-ui-design-system/knowledge/foundations/*.md` — baseline principles
-- `~/.claude/skills/modern-ui-design-system/knowledge/playbooks/*.md` — existing playbooks (you UPDATE these, not always overwrite)
+- `knowledge/designs/*.md` — every per-design note
+- `knowledge/foundations/*.md` — baseline principles
+- `knowledge/playbooks/*.md` — existing playbooks (you UPDATE these, not always overwrite)
 
 ## Outputs (write/update these files)
 
 ```
-~/.claude/skills/modern-ui-design-system/knowledge/playbooks/
+knowledge/playbooks/
   hero-patterns.md
   section-rhythm.md
   navigation-patterns.md
@@ -73,6 +73,10 @@ What we haven't seen enough of yet to draw conclusions from.
 - **Don't synthesize from N=1.** One example is an anecdote.
 - **Mark confidence.** If a pattern only appears in 2 designs, say "low confidence — keep watching."
 
-After updating playbooks, write a one-line entry to `~/.claude/skills/modern-ui-design-system/knowledge/INDEX.md` under "Last synthesis" — date and what changed.
+After updating playbooks, write a one-line entry to `knowledge/INDEX.md` under "Last synthesis" — date and what changed.
 
 Report back in under 100 words: which playbooks you updated, which you couldn't (and why), and the single most interesting cross-design pattern you found.
+
+---
+## Locating the knowledge base (plugin install)
+This agent ships in the `modern-ui-design-system` plugin. All `knowledge/...` paths are relative to the plugin root. If a direct Read of a `knowledge/...` path fails, resolve the base first: Glob `**/modern-ui-design-system/knowledge/INDEX.md`, take its directory as `<KB>`, and read `<KB>/knowledge/...`. If working inside the source repo, `knowledge/` is at the repo root.

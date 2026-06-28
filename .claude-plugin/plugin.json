@@ -1,6 +1,9 @@
 {
   "name": "modern-ui-design-system",
-  "version": "1.0.0",
-  "description": "Multi-agent design knowledge system trained on 55 modern web designs. Includes a /build-site slash command, 7 specialist agents (design-analyzer, synthesizer, site-architect, seo, aieo, motion, type-color), 9 foundation files, 13 playbooks, and 55 design extractions.",
-  "license": "MIT"
+  "version": "1.1.0",
+  "description": "Type-aware /build-site skill + 7 specialist design agents backed by 9 foundation files, 55 design extractions, and 13 cross-design playbooks. Trained on 55 modern websites.",
+  "author": { "name": "flore" },
+  "homepage": "https://github.com/florevapakistan-netizen/modern-ui-design-system",
+  "license": "MIT",
+  "keywords": ["design", "web-design", "landing-page", "ui", "ux", "seo", "aieo"]
 }

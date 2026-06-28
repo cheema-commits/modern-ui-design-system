@@ -1,0 +1,21 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "modern-ui",
+  "description": "Modern UI — a design-knowledge marketplace for Claude Code. Ships the /build-site skill, 7 design agents, and 13 playbooks distilled from 55 analyzed modern websites.",
+  "owner": {
+    "name": "flore",
+    "email": "florevapakistan@gmail.com"
+  },
+  "plugins": [
+    {
+      "name": "modern-ui-design-system",
+      "source": "./",
+      "description": "Type-aware /build-site slash command + 7 specialist agents (design-analyzer, design-synthesizer, site-architect, seo-strategist, aieo-strategist, motion-specialist, type-color-specialist) backed by 9 foundation files, 55 design extractions, and 13 cross-design playbooks.",
+      "version": "1.1.0",
+      "category": "design",
+      "author": { "name": "flore" },
+      "homepage": "https://github.com/florevapakistan-netizen/modern-ui-design-system",
+      "tags": ["design", "web-design", "landing-page", "ui", "skill", "agents"]
+    }
+  ]
+}

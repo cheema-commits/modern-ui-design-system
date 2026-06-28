@@ -1,124 +1,83 @@
 # Install — Modern UI Design System
 
-Three options, from simplest to most flexible.
+This repo is a **Claude Code plugin marketplace**. Installing is two commands inside Claude Code — no manual file copying, no path editing. The skill (`/build-site`) and all 7 agents load automatically.
 
-## Option A — Direct clone into `~/.claude/skills/` (simplest)
+## Option A — Plugin marketplace (recommended)
 
-Clone the repo straight into the Claude Code skills folder. No symlinks. Future updates = `cd ~/.claude/skills/modern-ui-design-system && git pull`.
+Inside any Claude Code session, run:
 
-### macOS / Linux
+```
+/plugin marketplace add florevapakistan-netizen/modern-ui-design-system
+/plugin install modern-ui-design-system@modern-ui
+```
+
+- Line 1 registers this GitHub repo as a marketplace named `modern-ui`.
+- Line 2 installs the `modern-ui-design-system` plugin from it.
+
+Restart Claude Code (or start a new conversation). Then type `/build-site` to confirm.
+
+That's the whole thing. The plugin bundles the skill, the 7 agents, and the full knowledge base (9 foundations, 55 design extractions, 13 playbooks), so everything works immediately.
+
+### Updating later
+
+```
+/plugin marketplace update modern-ui
+```
+
+Pulls the latest from GitHub.
+
+### Uninstalling
+
+```
+/plugin uninstall modern-ui-design-system@modern-ui
+/plugin marketplace remove modern-ui
+```
+
+## Option B — Manual clone (if you prefer files on disk)
 
 ```bash
-cd ~/.claude/skills
-git clone https://github.com/<your-username>/modern-ui-design-system.git
+# macOS / Linux / Windows (Git Bash)
+git clone https://github.com/florevapakistan-netizen/modern-ui-design-system.git ~/.claude/skills/modern-ui-design-system
 cp ~/.claude/skills/modern-ui-design-system/agents/*.md ~/.claude/agents/
 ```
 
-### Windows (PowerShell)
-
 ```powershell
-cd "$env:USERPROFILE\.claude\skills"
-git clone https://github.com/<your-username>/modern-ui-design-system.git
+# Windows (PowerShell)
+git clone https://github.com/florevapakistan-netizen/modern-ui-design-system.git "$env:USERPROFILE\.claude\skills\modern-ui-design-system"
 Copy-Item "$env:USERPROFILE\.claude\skills\modern-ui-design-system\agents\*.md" "$env:USERPROFILE\.claude\agents\"
 ```
 
-### Windows (Git Bash)
+Restart Claude Code, then `/build-site`.
 
-```bash
-cd ~/.claude/skills
-git clone https://github.com/<your-username>/modern-ui-design-system.git
-cp ~/.claude/skills/modern-ui-design-system/agents/*.md ~/.claude/agents/
-```
-
-## Option B — Clone anywhere, symlink into `~/.claude/`
-
-Keep the repo in your dev folder; symlink into Claude's location. Best if you want one canonical clone.
-
-### macOS / Linux
-
-```bash
-# Clone wherever you want
-git clone https://github.com/<your-username>/modern-ui-design-system.git ~/code/modern-ui-design-system
-
-# Symlink the skill folder
-ln -s ~/code/modern-ui-design-system ~/.claude/skills/modern-ui-design-system
-
-# Symlink the agents
-for f in ~/code/modern-ui-design-system/agents/*.md; do
-  ln -s "$f" ~/.claude/agents/$(basename "$f")
-done
-```
-
-### Windows (cmd.exe, run as Administrator)
-
-```cmd
-git clone https://github.com/<your-username>/modern-ui-design-system.git %USERPROFILE%\code\modern-ui-design-system
-
-mklink /D "%USERPROFILE%\.claude\skills\modern-ui-design-system" "%USERPROFILE%\code\modern-ui-design-system"
-
-REM Symlink each agent (run for each .md file)
-for %f in ("%USERPROFILE%\code\modern-ui-design-system\agents\*.md") do mklink "%USERPROFILE%\.claude\agents\%~nxf" "%f"
-```
-
-## Option C — Install via Claude Desktop UI
-
-If your Claude Desktop has the Skills panel (some versions do):
-
-1. Open Claude Desktop
-2. Sidebar → **Customize** → **Skills**
-3. Click **+** next to "Personal plugins"
-4. Paste the GitHub repo URL: `https://github.com/<your-username>/modern-ui-design-system`
-5. Done — the skill auto-installs
-
-## Verify install
-
-After install, **restart Claude Code** (or start a new conversation) and check:
+## Verify
 
 ```
 You: /build-site
-
-Claude: [should respond with the intake questionnaire — 3-5 question rounds]
+Claude: [responds by detecting the website type and asking a tailored question round]
 ```
 
-If the skill doesn't appear in your slash-command list, check:
+If it doesn't appear:
+- Confirm the plugin installed: `/plugin` (lists installed plugins)
+- Restart Claude Code after install
+- For manual installs, confirm `~/.claude/skills/modern-ui-design-system/skills/build-site/SKILL.md` exists and `~/.claude/agents/` has the 7 design `.md` files
 
-- `~/.claude/skills/modern-ui-design-system/skills/build-site/SKILL.md` exists
-- The file has YAML frontmatter at the top (`---\nname: build-site\ndescription: ...\n---`)
-- `~/.claude/agents/` contains the 7 design `.md` files
-- You restarted Claude Code after install
+## What gets installed
 
-## Updating
+| Component | What it does |
+|---|---|
+| `/build-site` skill | Type-aware website intake → precise brief → recommended patterns |
+| 7 agents | design-analyzer · design-synthesizer · site-architect · seo-strategist · aieo-strategist · motion-specialist · type-color-specialist |
+| knowledge/ | 9 foundations · 55 design extractions · 13 playbooks · 2 questionnaires |
 
-```bash
-cd ~/.claude/skills/modern-ui-design-system  # or wherever you cloned it
-git pull
-```
+## Notes for plugin installs
 
-Knowledge base files (foundations, designs, playbooks) get refreshed. Agents and the skill get the latest definitions. No restart needed for content updates; restart if you changed SKILL.md frontmatter.
-
-## Uninstall
-
-```bash
-# Option A install:
-rm -rf ~/.claude/skills/modern-ui-design-system
-rm ~/.claude/agents/{design-analyzer,design-synthesizer,site-architect,seo-strategist,aieo-strategist,motion-specialist,type-color-specialist}.md
-
-# Option B install:
-rm ~/.claude/skills/modern-ui-design-system  # removes symlink only
-rm ~/.claude/agents/{design-analyzer,design-synthesizer,site-architect,seo-strategist,aieo-strategist,motion-specialist,type-color-specialist}.md
-# Then optionally rm -rf ~/code/modern-ui-design-system if you don't need the source
-```
+- The skill and agents resolve the bundled knowledge base automatically (they Glob for it), so they work regardless of where Claude Code places the plugin on disk.
+- Briefs are written next to the knowledge base when writable, otherwise to `./briefs/` in your current project — the skill tells you where it saved.
 
 ## Troubleshooting
 
-**Q: The `/build-site` slash command doesn't appear.**
-- Check `~/.claude/skills/modern-ui-design-system/skills/build-site/SKILL.md` exists
-- Check that file has valid YAML frontmatter (no missing `---`, no syntax errors)
-- Restart Claude Code (close all windows, reopen)
+**`/plugin marketplace add` says repo not found** — the repo must be public, and the path is `owner/repo` (e.g. `florevapakistan-netizen/modern-ui-design-system`), not a full URL.
 
-**Q: The skill loads but can't find the knowledge files.**
-- Paths in `SKILL.md` use `~/.claude/skills/modern-ui-design-system/knowledge/...` — the tilde should resolve to your home directory. If your install is at a non-standard location, edit `SKILL.md` and the 7 agent files to use the correct absolute paths.
+**Skill installs but can't find knowledge files** — start a fresh conversation so the plugin is fully registered; the skill Globs for `**/modern-ui-design-system/knowledge/INDEX.md` on first use.
 
-**Q: The agents don't fire on natural-language requests.**
-- The 7 `.md` files must be in `~/.claude/agents/` directly (not in a subfolder)
-- Check the frontmatter `description:` field — Claude uses that to decide when to invoke
+**Agents don't fire on natural language** — they auto-load from the plugin's `agents/` folder on install; restart Claude Code if they don't appear.

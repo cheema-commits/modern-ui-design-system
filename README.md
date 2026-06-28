@@ -37,28 +37,18 @@ modern-ui-design-system/
 - **9 foundation files** with citations covering 2026-current modern web design, typography, color (OKLCH), layout, motion, performance + accessibility (WCAG 2.2), SEO post-AI-Overviews, AIEO (generative engine optimization), and the live tech-stack landscape (Next.js 16, Astro 6, Tailwind v4, Motion 12, etc.).
 - **55 design extractions** — each is a 1500–2500-word analysis of a modern site (Aether, Velorah, Asme variants, Cinematic Space-Travel, TOONHUB, Prisma, NHM, MicroVisuals, Axion Studio, Orbis NFT, Aura email client, Mindloop, Viktor Oddy, CodeNest, SENTINEL AI, Nexora SaaS, dot. Nokia phone, Halo USD, Stellar.ai, Convix, Neuralyn, Behind the Lens, Duolingo style guide, plus 30+ more).
 
-## Install
+## Install (two commands)
 
-See [INSTALL.md](./INSTALL.md) for step-by-step instructions on Windows, macOS, and Linux.
+This repo is a Claude Code **plugin marketplace**. Inside any Claude Code session:
 
-**TL;DR:**
-
-```bash
-# Clone the repo
-git clone https://github.com/<your-username>/modern-ui-design-system.git ~/code/modern-ui-design-system
-
-# Symlink into Claude Code's plugin/skill folder
-# macOS/Linux:
-ln -s ~/code/modern-ui-design-system ~/.claude/skills/modern-ui-design-system
-
-# Windows (run as Administrator in cmd.exe):
-mklink /D "%USERPROFILE%\.claude\skills\modern-ui-design-system" "%USERPROFILE%\code\modern-ui-design-system"
-
-# Copy the 7 agents into the global agents folder
-cp ~/code/modern-ui-design-system/agents/*.md ~/.claude/agents/
+```
+/plugin marketplace add florevapakistan-netizen/modern-ui-design-system
+/plugin install modern-ui-design-system@modern-ui
 ```
 
-Restart Claude Code. The skill auto-loads. Test by typing `/build-site` in any conversation.
+Restart Claude Code, then type `/build-site` to test. The skill, all 7 agents, and the full knowledge base load automatically — no file copying, no path edits.
+
+Prefer files on disk? See [INSTALL.md](./INSTALL.md) for the manual-clone method (Windows / macOS / Linux).
 
 ## Why this exists
 
