@@ -44,7 +44,7 @@ modern-ui-design-system/
 This repo is a Claude Code **plugin marketplace**. Inside any Claude Code session:
 
 ```
-/plugin marketplace add florevapakistan-netizen/modern-ui-design-system
+/plugin marketplace add cheema-commits/modern-ui-design-system
 /plugin install modern-ui-design-system@modern-ui
 ```
 

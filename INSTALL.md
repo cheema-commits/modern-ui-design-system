@@ -7,7 +7,7 @@ This repo is a **Claude Code plugin marketplace**. Installing is two commands in
 Inside any Claude Code session, run:
 
 ```
-/plugin marketplace add florevapakistan-netizen/modern-ui-design-system
+/plugin marketplace add cheema-commits/modern-ui-design-system
 /plugin install modern-ui-design-system@modern-ui
 ```
 
@@ -37,13 +37,13 @@ Pulls the latest from GitHub.
 
 ```bash
 # macOS / Linux / Windows (Git Bash)
-git clone https://github.com/florevapakistan-netizen/modern-ui-design-system.git ~/.claude/skills/modern-ui-design-system
+git clone https://github.com/cheema-commits/modern-ui-design-system.git ~/.claude/skills/modern-ui-design-system
 cp ~/.claude/skills/modern-ui-design-system/agents/*.md ~/.claude/agents/
 ```
 
 ```powershell
 # Windows (PowerShell)
-git clone https://github.com/florevapakistan-netizen/modern-ui-design-system.git "$env:USERPROFILE\.claude\skills\modern-ui-design-system"
+git clone https://github.com/cheema-commits/modern-ui-design-system.git "$env:USERPROFILE\.claude\skills\modern-ui-design-system"
 Copy-Item "$env:USERPROFILE\.claude\skills\modern-ui-design-system\agents\*.md" "$env:USERPROFILE\.claude\agents\"
 ```
 
@@ -76,7 +76,7 @@ If it doesn't appear:
 
 ## Troubleshooting
 
-**`/plugin marketplace add` says repo not found** — the repo must be public, and the path is `owner/repo` (e.g. `florevapakistan-netizen/modern-ui-design-system`), not a full URL.
+**`/plugin marketplace add` says repo not found** — the repo must be public, and the path is `owner/repo` (e.g. `cheema-commits/modern-ui-design-system`), not a full URL.
 
 **Skill installs but can't find knowledge files** — start a fresh conversation so the plugin is fully registered; the skill Globs for `**/modern-ui-design-system/knowledge/INDEX.md` on first use.
 
