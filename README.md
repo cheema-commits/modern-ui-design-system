@@ -68,4 +68,4 @@ MIT. Contributions welcome.
 
 ## Credits
 
-Built by [@flore](https://github.com/flore) with [Claude Code](https://code.claude.com).
+Built by [@cheema-commits](https://github.com/cheema-commits) with [Claude Code](https://code.claude.com).
