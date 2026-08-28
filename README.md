@@ -44,7 +44,7 @@ modern-ui-design-system/
 This repo is a Claude Code **plugin marketplace**. Inside any Claude Code session:
 
 ```
-/plugin marketplace add cheema-commits/modern-ui-design-system
+/plugin marketplace add rashidnawaz-io/modern-ui-design-system
 /plugin install modern-ui-design-system@modern-ui
 ```
 
@@ -68,4 +68,4 @@ MIT. Contributions welcome.
 
 ## Credits
 
-Built by [@cheema-commits](https://github.com/cheema-commits) with [Claude Code](https://code.claude.com).
+Built by [@rashidnawaz-io](https://github.com/rashidnawaz-io) with [Claude Code](https://code.claude.com).
